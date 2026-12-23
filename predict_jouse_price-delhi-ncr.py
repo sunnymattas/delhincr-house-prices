@@ -1,0 +1,67 @@
+from training_data import load_data
+from feature_scaling import scale
+from gradient_descent import run_gradient_descent
+from linear_hypothesis_function import hypothesis
+from plot_values import plot
+from model_accuracy import find_accuracy
+from linear_regression import linear_regression
+from stochastic_gradient_descent import  stochastic_gradient_descent
+import matplotlib.pyplot as plt
+
+csv = "data/Delhi_house_prices.csv"
+
+
+def run_linear_gradient_descent(features):
+    x_train, x_test, y_train, y_test = load_data(csv, features, "price")
+    x_train_scaled, x_test_scaled = scale(x_train, x_test)
+    w, b, cost_history = run_gradient_descent(x_train_scaled, y_train, hypothesis)
+    plot(cost_history)
+    return find_accuracy(y_test, x_test_scaled, w, b, hypothesis)
+
+def run_linear_regression (features):
+    x_train, x_test, y_train, y_test = load_data(csv, features, "price")
+    x_train_scaled, x_test_scaled = scale(x_train, x_test)
+    return linear_regression(x = x_train_scaled, y = y_train, x_test =x_test_scaled, y_test =y_test)
+
+def run_stochastic_gradient_descent (features):
+    x_train, x_test, y_train, y_test = load_data(csv, features, "price")
+    x_train_scaled, x_test_scaled = scale(x_train, x_test)
+    return stochastic_gradient_descent(x = x_train_scaled, y = y_train, x_test =x_test_scaled, y_test =y_test)
+
+
+mae_1, mse_1, rmse_1, r2_1 = run_linear_gradient_descent(["area", "Bedrooms"])
+
+mae_2, mse_2, rmse_2, r2_2 = run_linear_gradient_descent(
+    ["area", "Bedrooms", "latitude", "longitude", "Balcony", "parking",
+     "Bathrooms", "Lift"])
+
+mae_3, mse_3, rmse_3, r2_3 = run_linear_gradient_descent(
+    ["area", "Bedrooms", "latitude", "longitude", "Balcony", "parking",
+     "Bathrooms", "Lift", "Status", "neworold", "type_of_building",
+     "Furnished_status"])
+
+mae_4, mse_4, rmse_4, r2_4 = run_linear_regression(
+    ["area", "Bedrooms", "latitude", "longitude", "Balcony", "parking",
+     "Bathrooms", "Lift", "Status", "neworold", "type_of_building",
+     "Furnished_status"])
+
+mae_5, mse_5, rmse_5, r2_5 = run_stochastic_gradient_descent(
+    ["area", "Bedrooms", "latitude", "longitude", "Balcony", "parking",
+     "Bathrooms", "Lift", "Status", "neworold", "type_of_building",
+     "Furnished_status"])
+
+
+print("\n---------- MODEL EVALUATION RESULTS----------")
+print(f"Two Features MAE: {mae_1:.4f}    MSE: {mse_1:.4f}    RMSE: {rmse_1:.4f}    R2 Score: {r2_1:.4f}")
+print(f"Multiple Features MAE: {mae_2:.4f}    MSE: {mse_2:.4f}    RMSE: {rmse_2:.4f}  R2 Score: {r2_2:.4f} ")
+print(
+    f"Multiple Features with categorical data MAE: {mae_3:.4f}    MSE: {mse_3:.4f}    RMSE: {rmse_3:.4f}  R2 Score: {r2_3:.4f} ")
+
+print(
+    f"run_linear_regression MAE: {mae_4:.4f}    MSE: {mse_4:.4f}    RMSE: {rmse_4:.4f}  R2 Score: {r2_4:.4f} ")
+
+print(
+    f"run_stochastic_gradient_descent data MAE: {mae_5:.4f}    MSE: {mse_5:.4f}    RMSE: {rmse_5:.4f}  R2 Score: {r2_5:.4f} ")
+
+# plt.show()
+
