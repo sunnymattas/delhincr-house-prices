@@ -7,3 +7,4 @@ pandas
 pandas-stubs
 scikit-learn
 seaborn
+xgboost

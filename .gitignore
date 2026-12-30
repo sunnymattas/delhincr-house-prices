@@ -30,7 +30,7 @@ coverage.xml
 !.env.example
 
 # Editor settings
-.idea/
+.idea*
 .vscode/
 
 # Operating system files
