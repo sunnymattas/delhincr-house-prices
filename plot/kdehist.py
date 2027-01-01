@@ -3,7 +3,7 @@ import pandas as pd
 import seaborn as sns
 from matplotlib.ticker import StrMethodFormatter
 
-data = pd.read_csv("data/Delhi_house_prices.csv")
+data = pd.read_csv("../data/Delhi_house_prices.csv")
 print(data['price'].dtype)
 print(data['price'].isna().sum())
 print(data['price'].describe())

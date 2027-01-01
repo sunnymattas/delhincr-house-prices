@@ -1,19 +1,17 @@
-from training_data import load_data
-from feature_scaling import scale
-from gradient_descent import run_gradient_descent
-from linear_hypothesis_function import hypothesis
-from plot_values import plot
+from training_data.training_data import load_data
+from training_data.feature_scaling import scale
+from algos.gradient_descent import run_gradient_descent
+from models.linear_hypothesis_function import hypothesis
+from plot.plot_values import plot
 from model_accuracy import find_accuracy
-from linear_regression import linear_regression
-from stochastic_gradient_descent import  stochastic_gradient_descent
-from decision_tree import run_decision_tree
-from k_fold_decision_tree import run_decision_tree_with_k_fold
-from decision_tree_grid_search import run_decision_tree_grid_search
-from random_forest import run_random_forest
-from gradiant_boost import run_gradient_boost
-from xg_boost import run_xg_boost
-
-import matplotlib.pyplot as plt
+from models.linear_regression import linear_regression
+from algos.stochastic_gradient_descent import  stochastic_gradient_descent
+from algos.decision_tree import run_decision_tree
+from algos.k_fold_decision_tree import run_decision_tree_with_k_fold
+from algos.decision_tree_grid_search import run_decision_tree_grid_search
+from algos.random_forest import run_random_forest
+from algos.gradiant_boost import run_gradient_boost
+from algos.xg_boost import run_xg_boost
 
 csv = "data/Delhi_house_prices.csv"
 
